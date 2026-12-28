@@ -1,0 +1,62 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+
+// Site-wide motion: the custom cursor (dot + ring) on mouse devices,
+// and scroll reveals for anything with class "reveal" or "reveal-img".
+export default function Motion() {
+  const dot = useRef(null);
+  const ring = useRef(null);
+  const path = usePathname();
+
+  // Scroll reveals, re-run on every page change
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal:not(.in), .reveal-img:not(.in)');
+    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [path]);
+
+  // Cursor
+  useEffect(() => {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine) return;
+    const root = document.documentElement;
+    const m = { x: -100, y: -100 }, r = { x: -100, y: -100 };
+    let raf;
+    const move = (e) => {
+      m.x = e.clientX; m.y = e.clientY;
+      root.classList.add('has-cursor');
+      const t = e.target.closest?.('[data-cursor], a, button, input, textarea, label');
+      const kind = t ? (t.dataset.cursor || 'link') : '';
+      if (ring.current) {
+        ring.current.className = `cursor-ring${kind ? ' ' + kind : ''}`;
+        ring.current.textContent = kind === 'view' ? 'View' : '';
+      }
+    };
+    const leave = () => root.classList.remove('has-cursor');
+    const tick = () => {
+      const k = reduce ? 1 : 0.18;
+      r.x += (m.x - r.x) * k; r.y += (m.y - r.y) * k;
+      if (dot.current) dot.current.style.transform = `translate3d(${m.x}px, ${m.y}px, 0)`;
+      if (ring.current) ring.current.style.transform = `translate3d(${r.x}px, ${r.y}px, 0)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    window.addEventListener('mousemove', move);
+    document.addEventListener('mouseleave', leave);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('mousemove', move); document.removeEventListener('mouseleave', leave); };
+  }, []);
+
+  return (
+    <>
+      <div ref={dot} className="cursor-dot" aria-hidden="true" />
+      <div ref={ring} className="cursor-ring" aria-hidden="true" />
+    </>
+  );
+}
