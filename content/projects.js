@@ -10,8 +10,10 @@
 //   { type: 'film',  src, poster, duration }                 big film with the PLAY mark and sound
 //   { type: 'text',  heading, body }                         heading on the left, paragraph on the right
 //   { type: 'media', src, alt, ratio, caption, poster }      one full-width image, GIF or clip
-//   { type: 'pair',  items: [media, media] }                 two side by side (wide + narrow)
-//   { type: 'trio',  items: [media, media, media] }          three in a row
+//   { type: 'gallery', items: [media, ...] }                 smart grid: any number of pictures, laid
+//                                                            out in rows by each picture's own shape
+//                                                            (wide shots get a row, portraits pair up)
+//   'pair' and 'trio' still work and use the same smart grid.
 //   { type: 'stats', items: [{ value, label }] }             results
 //
 // Anything in [square brackets] is a placeholder waiting on real content.
@@ -34,18 +36,15 @@ export const projects = [
       { type: 'text', heading: 'The brief', body: '[What Amidarh needed and why. Two or three sentences in their words.]' },
       { type: 'text', heading: 'What we did', body: '[The idea, the shoot and the edit. Name the choices that made it work.]' },
       { type: 'text', heading: 'The result', body: '[Numbers or a quote from the client, once Amidarh agrees to share them.]' },
-      {
-        type: 'pair',
-        items: [
-          { src: '/media/stage.jpg', alt: 'Stage and lights (stock placeholder)', ratio: '4 / 3', caption: 'On set' },
-          { src: '/media/night.jpg', alt: 'Night shoot (stock placeholder)', ratio: '3 / 4', caption: 'Night shoot' },
-        ],
-      },
       { type: 'media', src: '/media/reel.mp4', poster: '/media/reel.jpg', alt: 'Clip from the edit (stock placeholder)', ratio: '21 / 9', caption: 'Looping clip' },
-      { type: 'trio', items: [
-        { src: '/media/loop.gif', alt: 'Animated GIF from the film (stock placeholder)', ratio: '16 / 9', caption: 'GIF' },
-        { src: '/media/loop.webp', alt: 'Animated WebP from the film (stock placeholder)', ratio: '16 / 9', caption: 'Animated WebP' },
-        { src: '/media/loop.webm', alt: 'WebM loop from the reel (stock placeholder)', ratio: '16 / 9', caption: 'WebM loop' },
+      { type: 'gallery', items: [
+        { src: '/media/stage.jpg', alt: 'Stage and lights (stock placeholder)', caption: 'On set' },
+        { src: '/media/night.jpg', alt: 'Night shoot (stock placeholder)', caption: 'Night shoot' },
+        { src: '/media/loop.gif', alt: 'Animated GIF from the film (stock placeholder)', caption: 'GIF' },
+        { src: '/media/loop.webp', alt: 'Animated WebP from the film (stock placeholder)', caption: 'Animated WebP' },
+        { src: '/media/loop.webm', alt: 'WebM loop from the reel (stock placeholder)', caption: 'WebM loop' },
+        { src: '/media/phone.jpg', alt: 'Phone held up outdoors (stock placeholder)', caption: 'Social cut' },
+        { src: '/media/app.jpg', alt: 'App screens (stock placeholder)', caption: 'Launch page' },
       ] },
       { type: 'stats', items: [{ value: '[0.0M]', label: 'Views in the first week' }, { value: '[00%]', label: 'Watched to the end' }, { value: '[00]', label: 'Countries it reached' }] },
     ],
@@ -64,10 +63,10 @@ export const projects = [
       { type: 'media', src: '/media/laptop.jpg', alt: 'Laptop on a desk (stock placeholder)', ratio: '21 / 9' },
       { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
       { type: 'text', heading: 'What we did', body: '[Site map, design, build and the CMS the team now uses.]' },
-      { type: 'trio', items: [
-        { src: '/media/sketch.jpg', alt: 'Wireframe sketches (stock placeholder)', ratio: '4 / 5', caption: 'Sketches' },
-        { src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', ratio: '4 / 5', caption: 'System' },
-        { src: '/media/desk.jpg', alt: 'Desk with devices (stock placeholder)', ratio: '4 / 5', caption: 'Build' },
+      { type: 'gallery', items: [
+        { src: '/media/sketch.jpg', alt: 'Wireframe sketches (stock placeholder)', caption: 'Sketches' },
+        { src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', caption: 'System' },
+        { src: '/media/desk.jpg', alt: 'Desk with devices (stock placeholder)', caption: 'Build' },
       ] },
     ],
   },
@@ -85,6 +84,11 @@ export const projects = [
       { type: 'media', src: '/media/app.jpg', alt: 'App screens (stock placeholder)', ratio: '21 / 9' },
       { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
       { type: 'text', heading: 'What we did', body: '[Prototype, design, build and launch.]' },
+      { type: 'gallery', items: [
+        { src: '/media/app.jpg', alt: 'App screens (stock placeholder)', caption: 'Onboarding' },
+        { src: '/media/phone.jpg', alt: 'Phone held up outdoors (stock placeholder)', caption: 'In the hand' },
+        { src: '/media/dash.jpg', alt: 'Finance app on a phone (stock placeholder)', caption: 'Dashboard' },
+      ] },
     ],
   },
   {

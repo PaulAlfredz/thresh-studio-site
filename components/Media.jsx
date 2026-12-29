@@ -24,7 +24,7 @@ function embedUrl(src) {
   return src;
 }
 
-export default function Media({ src, alt = '', ratio = '4 / 3', poster, caption, showFormat = false, priority = false, className = '' }) {
+export default function Media({ src, alt = '', ratio = '4 / 3', poster, caption, showFormat = false, priority = false, className = '', style: wrapStyle }) {
   const kind = mediaKind(src);
   const style = { aspectRatio: ratio };
   let el;
@@ -39,9 +39,9 @@ export default function Media({ src, alt = '', ratio = '4 / 3', poster, caption,
     // eslint-disable-next-line @next/next/no-img-element
     el = <img src={src} alt={alt} style={style} loading={priority ? 'eager' : 'lazy'} decoding="async" />;
   }
-  if (!caption && !showFormat) return <div className={`media ${className}`}>{el}</div>;
+  if (!caption && !showFormat) return <div className={`media ${className}`} style={wrapStyle}>{el}</div>;
   return (
-    <figure className={`media ${className}`}>
+    <figure className={`media ${className}`} style={wrapStyle}>
       {el}
       <figcaption>
         <span>{caption}</span>

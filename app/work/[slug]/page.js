@@ -4,7 +4,9 @@ import Reel from '../../../components/Reel';
 import Media from '../../../components/Media';
 import BrandTile from '../../../components/BrandTile';
 import Footer from '../../../components/Footer';
+import CaseTheme from '../../../components/CaseTheme';
 import { projects, getProject } from '../../../content/projects';
+import { layoutRows } from '../../../lib/gallery';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -30,9 +32,19 @@ function Block({ b }) {
     case 'media':
       return <section className="wrap" style={{ paddingBottom: 110 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
     case 'pair':
-      return <section className="wrap pair" style={{ paddingBottom: 110 }}>{b.items.map((m, i) => <Media key={i} {...m} showFormat className="reveal-img" />)}</section>;
     case 'trio':
-      return <section className="wrap trio" style={{ paddingBottom: 110 }}>{b.items.map((m, i) => <Media key={i} {...m} showFormat className="reveal-img" />)}</section>;
+    case 'gallery':
+      return (
+        <section className="wrap gallery" style={{ paddingBottom: 110 }}>
+          {layoutRows(b.items).map((row, r) => (
+            <div className={`g-row${row.length === 2 && row.every((m) => m.a < 1) ? ' two-small' : ''}`} key={r}>
+              {row.map((m, i) => (
+                <Media key={i} {...m} ratio={m.ratio || `${m.a}`} showFormat className="reveal-img" style={{ flexGrow: m.a }} />
+              ))}
+            </div>
+          ))}
+        </section>
+      );
     case 'stats':
       return (
         <section className="wrap" style={{ paddingBottom: 130 }}>
@@ -68,6 +80,7 @@ export default async function Case({ params }) {
   const next = projects[(i + 1) % projects.length];
   return (
     <>
+      <CaseTheme />
       <section className="wrap" style={{ paddingTop: 110, paddingBottom: 72 }}>
         <Link href="/work" className="muted" style={{ fontSize: 15 }}>← All work</Link>
         <h1 className="h1 xl rise" style={{ marginTop: 36 }}>{p.client}</h1>

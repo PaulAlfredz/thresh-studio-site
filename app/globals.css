@@ -88,10 +88,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .reel.is-full { position: fixed; inset: 0; height: 100vh !important; z-index: 60; cursor: none; }
 .reel.is-full video { opacity: 1; object-fit: contain; }
 .playmark { position: absolute; left: 0; top: 0; z-index: 2; background: none; border: none; padding: 12px 16px; color: #fff; mix-blend-mode: difference;
-  display: inline-flex; align-items: center; gap: 0.22em; font-family: var(--font-tight); font-weight: 500; font-size: clamp(44px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;
+  display: inline-flex; align-items: center; gap: 0.22em; font-family: var(--font-tight); font-weight: 500; font-size: clamp(28px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.03em;
   cursor: none; will-change: transform; transition: opacity 0.3s; white-space: nowrap; }
 .playmark svg { width: 0.42em; height: 0.5em; }
-.playmark .meta { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; align-self: flex-end; padding-bottom: 0.08em; }
+.playmark .meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; align-self: flex-end; padding-bottom: 0.08em; }
 .playmark.hidden { opacity: 0; }
 .reel .close { position: absolute; right: 24px; top: 24px; z-index: 3; background: none; border: none; color: #fff; mix-blend-mode: difference; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; display: none; }
 .reel.is-full .close { display: block; }
@@ -110,7 +110,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cap { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; gap: 16px; }
 .cap p { margin: 0; font-size: 18px; }
 .cap span.k { color: var(--muted); }
-.brandtile { width: 100%; background: var(--charcoal); color: var(--mist); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.brandtile { width: 100%; background: #18171c; color: #e4e3e8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
 .brandtile .bar { width: 300px; max-width: 60%; height: 4px; background: var(--gold); }
 
 .rows { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
@@ -231,6 +231,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .has-cursor .cursor-dot, .has-cursor .cursor-ring { opacity: 1; }
 .has-cursor.over-reel .cursor-dot, .has-cursor.over-reel .cursor-ring { opacity: 0; }
 
+/* smart gallery: rows fill the width, every picture keeps its own shape */
+.gallery { display: flex; flex-direction: column; gap: 24px; }
+.g-row { display: flex; gap: 24px; align-items: flex-start; }
+.g-row > .media { flex-basis: 0; min-width: 0; }
+.g-row .media img, .g-row .media video, .g-row .media iframe { height: auto; }
+
 /* responsive */
 @media (max-width: 1100px) {
   :root { --pad: 36px; }
@@ -257,6 +263,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .foot-cta { justify-self: start; align-items: flex-start; }
   .footer .wrap { padding-top: 80px; gap: 64px; }
   .reel { cursor: auto; }
+  .g-row { flex-wrap: wrap; gap: 16px; }
+  .gallery { gap: 16px; }
+  .g-row > .media { flex: 1 1 100% !important; }
+  .g-row.two-small > .media { flex: 1 1 calc(50% - 8px) !important; }
   .playmark { cursor: pointer; }
   .way { padding: 28px; }
   .glow { left: 10%; width: 420px; height: 420px; }
