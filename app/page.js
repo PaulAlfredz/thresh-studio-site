@@ -3,6 +3,7 @@ import Reel from '../components/Reel';
 import SplitHeadline from '../components/SplitHeadline';
 import ScrollGrow from '../components/ScrollGrow';
 import ProjectCard from '../components/ProjectCard';
+import ClientLogos from '../components/ClientLogos';
 import Footer from '../components/Footer';
 import WhatWeDo from '../components/WhatWeDo';
 import { projects } from '../content/projects';
@@ -67,9 +68,7 @@ export default function Home() {
         </div>
         <div className="logos reveal">
           <span className="muted" style={{ fontSize: 15, marginRight: 8 }}>Trusted by</span>
-          {site.clients.map((n, i) => (
-            <span key={i} className={`n${i === 0 ? ' on' : ''}`}>{n}</span>
-          ))}
+          <ClientLogos />
         </div>
       </section>
       <Footer />

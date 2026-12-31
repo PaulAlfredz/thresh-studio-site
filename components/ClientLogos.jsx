@@ -1,0 +1,16 @@
+import { site } from '../content/site';
+
+// One-colour client logos. Optical sizing: wide wordmarks sit shorter and square marks taller,
+// so every logo reads at about the same weight. `scale` enlarges the whole row (Studio page).
+export default function ClientLogos({ scale = 1 }) {
+  return site.clients.map((c) => {
+    const h = c.src ? Math.round(scale * Math.min(44, Math.max(26, 40 * Math.pow(120 / c.w, 0.35)))) : 0;
+    return (
+      <span key={c.name} className="logo-item" title={c.name}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {c.src && <img src={c.src} alt={c.mark ? '' : c.name} width={Math.round((c.w * h) / 120)} height={h} loading="lazy" />}
+        {(c.mark || !c.src) && <span className="logo-name" style={scale !== 1 ? { fontSize: 24 * scale } : undefined}>{c.name}</span>}
+      </span>
+    );
+  });
+}
