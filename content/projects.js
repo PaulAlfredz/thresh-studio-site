@@ -30,7 +30,7 @@ export const projects = [
     tags: ['Motion'],
     year: '2026',
     cover: '/media/amidarh/cover.jpg',
-    coverAlt: 'A fan of colourful cards from the Amidarh film, with Academy on the front card',
+    coverAlt: 'Two hands reaching for each other, from the Creation of Adam, labelled Knowledge and Infrastructure',
     summary: 'A launch video that shows Amidarh as one calm place to run a whole learning environment.',
     team: 'Thresh Studio',
     blocks: [
