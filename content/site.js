@@ -21,12 +21,12 @@ export const site = {
   // mark: true means the file is a symbol only, so the name is set beside it. No src = name only.
   clients: [
     { name: 'Amidarh', src: '/logos/amidarh.png', w: 120, mark: true, color: '#000000' },
-    { name: 'Miva Open University', src: '/logos/miva.png', w: 371 },
+    { name: 'Miva Open University', src: '/logos/miva.png', w: 371, size: 1.25 },
     { name: 'Axelar', src: '/logos/axelar.png', w: 502 },
     { name: 'Tala Labs', src: '/logos/tala.png', w: 327 },
     { name: 'Jada', src: '/logos/jada.png', w: 137, mark: true, color: '#FFA700' },
     { name: 'VidAU', src: '/logos/vidau.png', w: 120 },
-    { name: 'StudyRadar', src: '/logos/studyradar.png', w: 435 },
+    { name: 'StudyRadar', src: '/logos/studyradar.png', w: 522, size: 1.1 },
     { name: 'Bagz Media', src: '/logos/bagz.png', w: 399 },
     { name: 'PEPE', color: '#3D8B37' },
   ],
