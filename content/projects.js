@@ -14,6 +14,7 @@
 //                                                            out in rows by each picture's own shape
 //                                                            (wide shots get a row, portraits pair up)
 //   'pair' and 'trio' still work and use the same smart grid.
+//   { type: 'shoz' }                                        the ready-made Shoz case study (content/shoz.js)
 //   { type: 'stats', items: [{ value, label }] }             results
 //
 // Anything in [square brackets] is a placeholder waiting on real content.
@@ -48,6 +49,19 @@ export const projects = [
       ] },
       { type: 'stats', items: [{ value: '[0.0M]', label: 'Views in the first week' }, { value: '[00%]', label: 'Watched to the end' }, { value: '[00]', label: 'Countries it reached' }] },
     ],
+  },
+  {
+    slug: 'shoz',
+    client: 'Shoz',
+    kind: 'Name, logo and brand',
+    tags: ['Brand', 'Web', 'Motion'],
+    year: '2026',
+    cover: '/media/shoz/thumbnail.jpg',
+    share: '/media/shoz/share.jpg',
+    coverAlt: 'A small market stall with a striped roof and the Shoz sign',
+    summary: 'Name, logo and brand for a shop assistant that lives in WhatsApp. Your whole shop. One chat.',
+    team: 'Thresh Studio',
+    blocks: [{ type: 'shoz' }],
   },
   {
     slug: 'client-website',
