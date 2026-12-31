@@ -17,16 +17,17 @@ export const site = {
     photo: '/media/portrait.jpg',
   },
   // Logos are one-colour PNGs (charcoal on transparent), 120px tall. w = width at that height.
+  // Each logo also has a full-colour copy in /logos/colour/ that fades in on hover. color = the name's hover colour.
   // mark: true means the file is a symbol only, so the name is set beside it. No src = name only.
   clients: [
-    { name: 'Amidarh', src: '/logos/amidarh.png', w: 120, mark: true },
+    { name: 'Amidarh', src: '/logos/amidarh.png', w: 120, mark: true, color: '#000000' },
     { name: 'Miva Open University', src: '/logos/miva.png', w: 371 },
     { name: 'Axelar', src: '/logos/axelar.png', w: 502 },
     { name: 'Tala Labs', src: '/logos/tala.png', w: 327 },
-    { name: 'Jada', src: '/logos/jada.png', w: 137, mark: true },
+    { name: 'Jada', src: '/logos/jada.png', w: 137, mark: true, color: '#FFA700' },
     { name: 'VidAU', src: '/logos/vidau.png', w: 120 },
     { name: 'StudyRadar', src: '/logos/studyradar.png', w: 435 },
     { name: 'Bagz Media', src: '/logos/bagz.png', w: 399 },
-    { name: 'PEPE' },
+    { name: 'PEPE', color: '#3D8B37' },
   ],
 };

@@ -393,5 +393,10 @@ input[type=text], input[type=email], input:not([type]), textarea { cursor: text 
 .logos .logo-item { display: inline-flex; align-items: center; gap: 10px; opacity: .55; transition: opacity .3s ease; }
 .logos .logo-item:hover { opacity: 1; }
 .logos .logo-item img { display: block; width: auto; }
+.logos .logo-art { position: relative; display: block; }
+.logos .logo-art .logo-colour { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
+.logos .logo-item:hover .logo-colour { opacity: 1; }
+.logos .logo-name { transition: color .3s ease; }
+.logos .logo-item:hover .logo-name { color: var(--brand, var(--charcoal)); }
 .logos .logo-name { font-family: var(--font-tight); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; color: var(--charcoal); }
 @media (max-width: 760px) { .logos { gap: 24px 36px; } .logos .logo-item { zoom: .72; } }
