@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ReadText from '../../components/ReadText';
 import Intro from '../../components/Intro';
 import Footer from '../../components/Footer';
 
@@ -28,7 +29,7 @@ export default function Services() {
       <section className="wrap" style={{ paddingBottom: 130 }}>
         {svc.map(([t, d, l]) => (
           <div className="svc reveal" key={t}>
-            <h2 className="h2">{t}</h2>
+            <ReadText text={t} className="h2" />
             <p className="lead" style={{ maxWidth: 'none' }}>{d}</p>
             <ul>{l.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
@@ -36,7 +37,7 @@ export default function Services() {
         <div style={{ borderTop: '1px solid var(--line)' }} />
       </section>
       <section className="wrap" style={{ paddingBottom: 130 }}>
-        <h2 className="h2" style={{ marginBottom: 48 }}>How we work</h2>
+        <ReadText text="How we work" className="h2" style={{ marginBottom: 48 }} />
         <div className="steps">
           {steps.map(([t, d], i) => (
             <div className="step reveal" key={t} style={{ transitionDelay: `${i * 80}ms` }}>
@@ -48,7 +49,7 @@ export default function Services() {
         </div>
       </section>
       <section className="wrap section">
-        <h2 className="h2" style={{ marginBottom: 48 }}>Two ways to work with us</h2>
+        <ReadText text="Two ways to work with us" className="h2" style={{ marginBottom: 48 }} />
         <div className="ways">
           {ways.map(([t, d, c]) => (
             <div className="way reveal" key={t}>

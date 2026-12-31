@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ReadText from './ReadText';
 import { site } from '../content/site';
 
 export default function Footer({ big = true }) {
@@ -7,7 +8,7 @@ export default function Footer({ big = true }) {
       <div className="wrap">
         {big && (
           <div className="foot-top">
-            <p className="foot-big reveal">Let’s make the next thing together.</p>
+            <ReadText as="p" text="Let’s make the next thing together." className="foot-big" />
             <div className="foot-cta">
               <Link href="/contact" className="btn lg">Start a project</Link>
               <a href={`mailto:${site.email}`} className="foot-mail">{site.email}</a>

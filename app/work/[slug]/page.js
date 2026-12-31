@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ReadText from '../../../components/ReadText';
 import { notFound } from 'next/navigation';
 import Reel from '../../../components/Reel';
 import Media from '../../../components/Media';
@@ -27,7 +28,7 @@ function Block({ b, big = false }) {
     case 'text':
       return (
         <div className="block reveal">
-          <h2 className="h2">{b.heading}</h2>
+          <ReadText text={b.heading} className="h2" />
           <p>{b.body}</p>
         </div>
       );

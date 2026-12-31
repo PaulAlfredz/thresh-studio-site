@@ -1,4 +1,5 @@
 import Intro from '../../components/Intro';
+import ReadText from '../../components/ReadText';
 import Media from '../../components/Media';
 import ClientLogos from '../../components/ClientLogos';
 import Footer from '../../components/Footer';
@@ -20,7 +21,7 @@ export default function Studio() {
         <Media src="/media/team.jpg" alt="The team at work (stock placeholder)" ratio="21 / 9" className="reveal-img" priority />
       </section>
       <section className="wrap rows" style={{ paddingBottom: 130 }}>
-        <h2 className="h2">What we believe</h2>
+        <ReadText text="What we believe" className="h2" />
         <div className="beliefs">
           {beliefs.map(([t, d]) => (
             <div className="belief reveal" key={t}><p className="t">{t}</p><p>{d}</p></div>
@@ -38,7 +39,7 @@ export default function Studio() {
         </div>
       </section>
       <section className="wrap section">
-        <h2 className="h2" style={{ marginBottom: 40 }}>Who we work with</h2>
+        <ReadText text="Who we work with" className="h2" style={{ marginBottom: 40 }} />
         <div className="logos reveal" style={{ marginTop: 0, borderTop: '1px solid var(--line)', paddingTop: 40 }}>
           <ClientLogos scale={1.2} />
         </div>
