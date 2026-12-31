@@ -11,10 +11,10 @@ export const site = {
   ],
   showreel: { src: '/media/reel.mp4', poster: '/media/reel.jpg', duration: '1:20' },
   quote: {
-    text: '[Client quote: one or two sentences on what changed after the launch.]',
-    name: '[Name]',
-    role: '[Role, Amidarh]',
-    photo: '/media/portrait.jpg',
+    text: 'Thank you for your partnership this year. We truly enjoyed working with you on the launch videos.',
+    name: 'Oyinloluwa',
+    role: 'Tala Labs',
+    photo: '/media/quote-oyinloluwa.jpg',
   },
   // Logos are one-colour PNGs (charcoal on transparent), 120px tall. w = width at that height.
   // Each logo also has a full-colour copy in /logos/colour/ that fades in on hover. color = the name's hover colour.

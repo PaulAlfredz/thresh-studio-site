@@ -33,7 +33,7 @@ export default function WhatWeDo({ rows, projects }) {
               <div className="wwd-fan" aria-hidden={!on}>
                 {list.map((p, k) => {
                   const inner = p.soon
-                    ? <SoonTile name={p.client} small />
+                    ? <SoonTile name={p.client} cover={p.cover} alt={p.coverAlt} small />
                     : <>
                         {p.cover
                           ? <img src={p.cover} alt="" loading="lazy" decoding="async" />

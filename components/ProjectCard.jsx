@@ -9,7 +9,7 @@ export default function ProjectCard({ p, ratio = '4 / 3', className = '', priori
     return (
       <div className={`card soon reveal ${className}`} aria-label={`${p.client}, ${p.kind}, coming soon`}>
         <div className="frame">
-          <SoonTile name={p.client} ratio={ratio} />
+          <SoonTile name={p.client} cover={p.cover} alt={p.coverAlt} ratio={ratio} />
         </div>
         <div className="cap">
           <p>

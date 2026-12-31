@@ -29,11 +29,11 @@ export default function Studio() {
       </section>
       <section className="wrap" style={{ paddingBottom: 130 }}>
         <div className="person">
-          <Media src="/media/portrait.jpg" alt="Portrait (stock placeholder until the founder photo arrives)" ratio="4 / 5" className="reveal-img" />
+          <Media src="/media/founder.jpg" alt="Chisom Dick Paul, smiling, in a herringbone jacket" ratio="4 / 5" className="reveal-img" />
           <div className="reveal">
             <p className="quote" style={{ marginBottom: 24 }}>“[A line from you on why you started Thresh Studio.]”</p>
-            <p style={{ margin: 0, fontSize: 18 }}>Dick Paul Chisom</p>
-            <p className="muted" style={{ margin: '4px 0 0' }}>Founder and creative director</p>
+            <p style={{ margin: 0, fontSize: 18 }}>Chisom Dick Paul</p>
+            <p className="muted" style={{ margin: '4px 0 0' }}>Creative director and founder</p>
           </div>
         </div>
       </section>
