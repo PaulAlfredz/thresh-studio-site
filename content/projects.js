@@ -18,6 +18,7 @@
 //   { type: 'stats', items: [{ value, label }] }             results
 //
 // Anything in [square brackets] is a placeholder waiting on real content.
+// soon: true shows the project as a "Coming soon" card that can't be opened.
 
 export const services = ['Brand', 'Web', 'App', 'Motion'];
 
@@ -63,48 +64,10 @@ export const projects = [
     team: 'Thresh Studio',
     blocks: [{ type: 'shoz' }],
   },
-  {
-    slug: 'client-website',
-    client: '[Client]',
-    kind: 'Website',
-    tags: ['Web'],
-    year: '2026',
-    cover: '/media/laptop.jpg',
-    coverAlt: 'Laptop on a wooden desk (stock placeholder)',
-    summary: '[One sentence on what the new site changed for the client.]',
-    team: '[Design, development]',
-    blocks: [
-      { type: 'media', src: '/media/laptop.jpg', alt: 'Laptop on a desk (stock placeholder)', ratio: '21 / 9' },
-      { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
-      { type: 'text', heading: 'What we did', body: '[Site map, design, build and the CMS the team now uses.]' },
-      { type: 'gallery', items: [
-        { src: '/media/sketch.jpg', alt: 'Wireframe sketches (stock placeholder)', caption: 'Sketches' },
-        { src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', caption: 'System' },
-        { src: '/media/desk.jpg', alt: 'Desk with devices (stock placeholder)', caption: 'Build' },
-      ] },
-    ],
-  },
-  {
-    slug: 'client-app',
-    client: '[Client]',
-    kind: 'App design and build',
-    tags: ['App'],
-    year: '2026',
-    cover: '/media/phone.jpg',
-    coverAlt: 'Phone held up against a blurred lake (stock placeholder)',
-    summary: '[One sentence on what the app does and how it landed.]',
-    team: '[Product design, iOS, Android]',
-    blocks: [
-      { type: 'media', src: '/media/app.jpg', alt: 'App screens (stock placeholder)', ratio: '21 / 9' },
-      { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
-      { type: 'text', heading: 'What we did', body: '[Prototype, design, build and launch.]' },
-      { type: 'gallery', items: [
-        { src: '/media/app.jpg', alt: 'App screens (stock placeholder)', caption: 'Onboarding' },
-        { src: '/media/phone.jpg', alt: 'Phone held up outdoors (stock placeholder)', caption: 'In the hand' },
-        { src: '/media/dash.jpg', alt: 'Finance app on a phone (stock placeholder)', caption: 'Dashboard' },
-      ] },
-    ],
-  },
+  // Coming soon: shown on Home and Work with a "Coming soon" label, and can't be opened yet.
+  { slug: 'x360', client: 'X360', kind: '3D website', tags: ['Web'], year: '2026', soon: true },
+  { slug: 'jada-ride', client: 'JADA Ride', kind: 'Ride-hailing app design', tags: ['App'], year: '2026', soon: true },
+  { slug: 'rans', client: 'RANS', kind: 'Website design', tags: ['Web'], year: '2026', soon: true },
   {
     slug: 'thresh-studio',
     client: 'Thresh Studio',
@@ -120,10 +83,8 @@ export const projects = [
       { type: 'media', src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', ratio: '21 / 9' },
     ],
   },
-  { slug: 'banking-app', client: '[Client]', kind: 'Banking app', tags: ['App'], year: '2025', cover: '/media/dash.jpg', coverAlt: 'Hand holding a phone with a finance app (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'product-launch-film', client: '[Client]', kind: 'Product launch film', tags: ['Motion'], year: '2025', cover: '/media/stage.jpg', coverAlt: 'Studio stage with lights (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'design-system', client: '[Client]', kind: 'Design system', tags: ['Brand', 'Web'], year: '2025', cover: '/media/dsys.jpg', coverAlt: 'Design system on a monitor (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'ecommerce-site', client: '[Client]', kind: 'E-commerce site', tags: ['Web'], year: '2025', cover: '/media/sketch.jpg', coverAlt: 'Wireframe sketches (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
 ];
 
-export const getProject = (slug) => projects.find((p) => p.slug === slug);
+export const getProject = (slug) => projects.find((p) => p.slug === slug && !p.soon);
+// Projects that have a case study page
+export const openProjects = projects.filter((p) => !p.soon);

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import BrandTile from './BrandTile';
+import SoonTile from './SoonTile';
 
 // "What we do" rows. Hovering a row fans out the case studies in that category
 // as small overlapping cards; each card opens its study. On touch screens a tap
@@ -30,21 +31,20 @@ export default function WhatWeDo({ rows, projects }) {
             <p className="d">{d}</p>
             {list.length > 0 && (
               <div className="wwd-fan" aria-hidden={!on}>
-                {list.map((p, k) => (
-                  <Link
-                    key={p.slug}
-                    href={`/work/${p.slug}`}
-                    className="wwd-card"
-                    data-cursor="view"
-                    tabIndex={on ? 0 : -1}
-                    style={{ '--k': k, '--n': list.length }}
-                  >
-                    {p.cover
-                      ? <img src={p.cover} alt="" loading="lazy" decoding="async" /> /* eslint-disable-line @next/next/no-img-element */
-                      : <BrandTile width={110} />}
-                    <span className="wwd-cap">{p.client === '[Client]' ? p.kind : p.client}</span>
-                  </Link>
-                ))}
+                {list.map((p, k) => {
+                  const inner = p.soon
+                    ? <SoonTile name={p.client} small />
+                    : <>
+                        {p.cover
+                          ? <img src={p.cover} alt="" loading="lazy" decoding="async" />
+                          : <BrandTile width={110} />}
+                        <span className="wwd-cap">{p.client === '[Client]' ? p.kind : p.client}</span>
+                      </>;
+                  const style = { '--k': k, '--n': list.length };
+                  return p.soon
+                    ? <div key={p.slug} className="wwd-card soon" style={style}>{inner}</div>
+                    : <Link key={p.slug} href={`/work/${p.slug}`} className="wwd-card" data-cursor="view" tabIndex={on ? 0 : -1} style={style}>{inner}</Link>;
+                })}
               </div>
             )}
           </div>
