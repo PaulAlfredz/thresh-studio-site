@@ -18,6 +18,7 @@
 //   { type: 'stats', items: [{ value, label }] }             results
 //
 // Anything in [square brackets] is a placeholder waiting on real content.
+// soon: true shows the project as a "Coming soon" card that can't be opened.
 
 export const services = ['Brand', 'Web', 'App', 'Motion'];
 
@@ -25,29 +26,24 @@ export const projects = [
   {
     slug: 'amidarh',
     client: 'Amidarh',
-    kind: 'Launch film',
+    kind: 'Launch video',
     tags: ['Motion'],
     year: '2026',
-    cover: '/media/crew.jpg',
-    coverAlt: 'Film crew setting up a shot (stock placeholder)',
-    summary: '[One sentence on the result: what the film did for Amidarh’s launch.]',
-    team: '[Director, DOP, editor]',
+    cover: '/media/amidarh/cover.jpg',
+    coverAlt: 'The Amidarh mark over a blurred campus, with the line Build. Charge. Scale.',
+    summary: 'A launch video that shows Amidarh as one calm place to run a whole learning environment.',
+    team: 'Thresh Studio',
     blocks: [
-      { type: 'film', src: '/media/film.mp4', poster: '/media/film.jpg', duration: '0:45' },
-      { type: 'text', heading: 'The brief', body: '[What Amidarh needed and why. Two or three sentences in their words.]' },
-      { type: 'text', heading: 'What we did', body: '[The idea, the shoot and the edit. Name the choices that made it work.]' },
-      { type: 'text', heading: 'The result', body: '[Numbers or a quote from the client, once Amidarh agrees to share them.]' },
-      { type: 'media', src: '/media/reel.mp4', poster: '/media/reel.jpg', alt: 'Clip from the edit (stock placeholder)', ratio: '21 / 9', caption: 'Looping clip' },
+      { type: 'film', src: '/media/amidarh/film.mp4', poster: '/media/amidarh/poster.jpg', duration: '0:56' },
+      { type: 'text', heading: 'The brief', body: 'Amidarh brings everything a school or learning business needs into one platform. The launch had to show it as modern without overwhelming the people it is for: clear, relatable and easy to understand.' },
+      { type: 'text', heading: 'What we did', body: 'Creative direction, brand direction and the launch video. We kept the visual language minimal: clean compositions, restrained type and focused product moments. The story moves from scattered tools, to one system, to the product itself, then closes on the brand.' },
+      { type: 'text', heading: 'The result', body: 'A clean launch piece that makes Amidarh easy to understand in under a minute, and keeps the audience on the product rather than the animation.' },
+      { type: 'media', src: '/media/amidarh/loop.mp4', poster: '/media/amidarh/poster.jpg', alt: 'Amidarh product screens animating in, from the launch video', ratio: '16 / 9', caption: 'Product moments from the film' },
       { type: 'gallery', items: [
-        { src: '/media/stage.jpg', alt: 'Stage and lights (stock placeholder)', caption: 'On set' },
-        { src: '/media/night.jpg', alt: 'Night shoot (stock placeholder)', caption: 'Night shoot' },
-        { src: '/media/loop.gif', alt: 'Animated GIF from the film (stock placeholder)', caption: 'GIF' },
-        { src: '/media/loop.webp', alt: 'Animated WebP from the film (stock placeholder)', caption: 'Animated WebP' },
-        { src: '/media/loop.webm', alt: 'WebM loop from the reel (stock placeholder)', caption: 'WebM loop' },
-        { src: '/media/phone.jpg', alt: 'Phone held up outdoors (stock placeholder)', caption: 'Social cut' },
-        { src: '/media/app.jpg', alt: 'App screens (stock placeholder)', caption: 'Launch page' },
+        { src: '/media/amidarh/chat.webp', alt: 'Chat bubbles over a campus: the scattered group chats Amidarh replaces', caption: 'The problem' },
+        { src: '/media/amidarh/apps.webp', alt: 'Zoom, Telegram and other app windows piling up', caption: 'Too many tools' },
+        { src: '/media/amidarh/brand.webp', alt: 'Amidarh mark with Build. Charge. Scale. and a Start free button', caption: 'Brand close' },
       ] },
-      { type: 'stats', items: [{ value: '[0.0M]', label: 'Views in the first week' }, { value: '[00%]', label: 'Watched to the end' }, { value: '[00]', label: 'Countries it reached' }] },
     ],
   },
   {
@@ -63,48 +59,10 @@ export const projects = [
     team: 'Thresh Studio',
     blocks: [{ type: 'shoz' }],
   },
-  {
-    slug: 'client-website',
-    client: '[Client]',
-    kind: 'Website',
-    tags: ['Web'],
-    year: '2026',
-    cover: '/media/laptop.jpg',
-    coverAlt: 'Laptop on a wooden desk (stock placeholder)',
-    summary: '[One sentence on what the new site changed for the client.]',
-    team: '[Design, development]',
-    blocks: [
-      { type: 'media', src: '/media/laptop.jpg', alt: 'Laptop on a desk (stock placeholder)', ratio: '21 / 9' },
-      { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
-      { type: 'text', heading: 'What we did', body: '[Site map, design, build and the CMS the team now uses.]' },
-      { type: 'gallery', items: [
-        { src: '/media/sketch.jpg', alt: 'Wireframe sketches (stock placeholder)', caption: 'Sketches' },
-        { src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', caption: 'System' },
-        { src: '/media/desk.jpg', alt: 'Desk with devices (stock placeholder)', caption: 'Build' },
-      ] },
-    ],
-  },
-  {
-    slug: 'client-app',
-    client: '[Client]',
-    kind: 'App design and build',
-    tags: ['App'],
-    year: '2026',
-    cover: '/media/phone.jpg',
-    coverAlt: 'Phone held up against a blurred lake (stock placeholder)',
-    summary: '[One sentence on what the app does and how it landed.]',
-    team: '[Product design, iOS, Android]',
-    blocks: [
-      { type: 'media', src: '/media/app.jpg', alt: 'App screens (stock placeholder)', ratio: '21 / 9' },
-      { type: 'text', heading: 'The brief', body: '[What the client needed.]' },
-      { type: 'text', heading: 'What we did', body: '[Prototype, design, build and launch.]' },
-      { type: 'gallery', items: [
-        { src: '/media/app.jpg', alt: 'App screens (stock placeholder)', caption: 'Onboarding' },
-        { src: '/media/phone.jpg', alt: 'Phone held up outdoors (stock placeholder)', caption: 'In the hand' },
-        { src: '/media/dash.jpg', alt: 'Finance app on a phone (stock placeholder)', caption: 'Dashboard' },
-      ] },
-    ],
-  },
+  // Coming soon: shown on Home and Work with a "Coming soon" label, and can't be opened yet.
+  { slug: 'x360', client: 'X360', kind: '3D website', tags: ['Web'], year: '2026', soon: true },
+  { slug: 'jada-ride', client: 'JADA Ride', kind: 'Ride-hailing app design', tags: ['App'], year: '2026', soon: true },
+  { slug: 'rans', client: 'RANS', kind: 'Website design', tags: ['Web'], year: '2026', soon: true },
   {
     slug: 'thresh-studio',
     client: 'Thresh Studio',
@@ -120,10 +78,8 @@ export const projects = [
       { type: 'media', src: '/media/dsys.jpg', alt: 'Design system on a monitor (stock placeholder)', ratio: '21 / 9' },
     ],
   },
-  { slug: 'banking-app', client: '[Client]', kind: 'Banking app', tags: ['App'], year: '2025', cover: '/media/dash.jpg', coverAlt: 'Hand holding a phone with a finance app (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'product-launch-film', client: '[Client]', kind: 'Product launch film', tags: ['Motion'], year: '2025', cover: '/media/stage.jpg', coverAlt: 'Studio stage with lights (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'design-system', client: '[Client]', kind: 'Design system', tags: ['Brand', 'Web'], year: '2025', cover: '/media/dsys.jpg', coverAlt: 'Design system on a monitor (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
-  { slug: 'ecommerce-site', client: '[Client]', kind: 'E-commerce site', tags: ['Web'], year: '2025', cover: '/media/sketch.jpg', coverAlt: 'Wireframe sketches (stock placeholder)', summary: '[Summary]', team: '[Team]', blocks: [{ type: 'text', heading: 'The brief', body: '[Coming soon.]' }] },
 ];
 
-export const getProject = (slug) => projects.find((p) => p.slug === slug);
+export const getProject = (slug) => projects.find((p) => p.slug === slug && !p.soon);
+// Projects that have a case study page
+export const openProjects = projects.filter((p) => !p.soon);

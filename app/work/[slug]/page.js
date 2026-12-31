@@ -8,7 +8,7 @@ import Footer from '../../../components/Footer';
 import SplitHeadline from '../../../components/SplitHeadline';
 import ShozCase from '../../../components/ShozCase';
 import CaseTheme from '../../../components/CaseTheme';
-import { projects, getProject } from '../../../content/projects';
+import { openProjects as projects, getProject } from '../../../content/projects';
 import { layoutRows } from '../../../lib/gallery';
 
 export function generateStaticParams() {

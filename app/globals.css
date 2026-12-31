@@ -378,3 +378,15 @@ input[type=text], input[type=email], input:not([type]), textarea { cursor: text 
   .wwd-row.on .wwd-card, .wwd-row.on .wwd-card:hover { transform: translate(calc(var(--k) * 104px), 0) rotate(calc((var(--k) - 1) * 3deg)); }
 }
 @media (prefers-reduced-motion: reduce) { .wwd-card, .wwd-t { transition: opacity 0.2s; } }
+
+/* Coming soon projects */
+.soontile { width: 100%; background: #18171c; color: #e4e3e8; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 3vw, 40px); box-sizing: border-box; }
+.soontile .n { margin: 0; font-family: var(--font-tight); font-weight: 800; font-size: clamp(32px, 4vw, 64px); letter-spacing: -0.04em; line-height: 1; }
+.soontile .s { margin: 0; font-size: 12px; color: var(--gold); letter-spacing: 0.04em; }
+.soontile.small { height: 100%; padding: 12px; }
+.soontile.small .n { font-size: 22px; }
+.soontile.small .s { font-size: 10px; }
+.card.soon { cursor: default; }
+.card.soon .cap .mono { color: var(--gold); }
+.wwd-card.soon { cursor: default; }
+.card.soon .frame > * { transform: none !important; }
