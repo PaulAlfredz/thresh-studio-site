@@ -16,5 +16,17 @@ export const site = {
     role: '[Role, Amidarh]',
     photo: '/media/portrait.jpg',
   },
-  clients: ['Amidarh', '[Client]', '[Client]', '[Client]', '[Client]', '[Client]'],
+  // Logos are one-colour PNGs (charcoal on transparent), 120px tall. w = width at that height.
+  // mark: true means the file is a symbol only, so the name is set beside it. No src = name only.
+  clients: [
+    { name: 'Amidarh', src: '/logos/amidarh.png', w: 120, mark: true },
+    { name: 'Miva Open University', src: '/logos/miva.png', w: 371 },
+    { name: 'Axelar', src: '/logos/axelar.png', w: 502 },
+    { name: 'Tala Labs', src: '/logos/tala.png', w: 327 },
+    { name: 'Jada', src: '/logos/jada.png', w: 137, mark: true },
+    { name: 'VidAU', src: '/logos/vidau.png', w: 120 },
+    { name: 'StudyRadar', src: '/logos/studyradar.png', w: 435 },
+    { name: 'Bagz Media', src: '/logos/bagz.png', w: 399 },
+    { name: 'PEPE' },
+  ],
 };

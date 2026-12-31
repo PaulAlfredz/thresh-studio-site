@@ -1,5 +1,6 @@
 import Intro from '../../components/Intro';
 import Media from '../../components/Media';
+import ClientLogos from '../../components/ClientLogos';
 import Footer from '../../components/Footer';
 import { site } from '../../content/site';
 
@@ -39,7 +40,7 @@ export default function Studio() {
       <section className="wrap section">
         <h2 className="h2" style={{ marginBottom: 40 }}>Who we work with</h2>
         <div className="logos reveal" style={{ marginTop: 0, borderTop: '1px solid var(--line)', paddingTop: 40 }}>
-          {site.clients.map((n, i) => <span key={i} className={`n${i === 0 ? ' on' : ''}`} style={{ fontSize: 36 }}>{n}</span>)}
+          <ClientLogos scale={1.2} />
         </div>
       </section>
       <Footer />

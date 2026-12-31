@@ -4,7 +4,7 @@ import { site } from '../content/site';
 
 const needs = ['Brand', 'Web', 'App', 'Motion', 'Not sure yet'];
 // [Placeholder ranges until Paul confirms real budgets]
-const budgets = ['Under $5k', '$5k to $15k', '$15k to $40k', '$40k+'];
+const budgets = ['Under $5k', '$5k to $15k', '$15k to $40k', '$40k+', 'Not sure yet, let’s talk'];
 
 // Posts to /api/contact, which emails the studio through Resend.
 // If Resend isn't set up yet, it falls back to opening the visitor's email app.
@@ -42,7 +42,7 @@ export default function ContactForm() {
         </div>
       </fieldset>
       <fieldset>
-        <legend>Budget</legend>
+        <legend>Rough budget <span className="muted">(optional)</span></legend>
         <div className="pills">
           {budgets.map((n) => <label className="pill" key={n}><input type="radio" name="budget" value={n} /><span>{n}</span></label>)}
         </div>

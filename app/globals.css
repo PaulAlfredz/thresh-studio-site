@@ -126,9 +126,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .quote { margin: 0; font-family: var(--font-tight); font-weight: 500; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
 .who { display: flex; gap: 16px; align-items: center; }
 .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-.logos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 20px 56px; margin-top: 72px; }
-.logos .n { font-family: var(--font-tight); font-weight: 500; font-size: 30px; letter-spacing: -0.02em; color: var(--muted); }
-.logos .n.on { color: var(--charcoal); }
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 44px; margin-top: 72px; }
 
 /* footer */
 .footer { background: var(--paper-2); border-top: 1px solid var(--line); position: relative; }
@@ -390,3 +388,10 @@ input[type=text], input[type=email], input:not([type]), textarea { cursor: text 
 .card.soon .cap .mono { color: var(--gold); }
 .wwd-card.soon { cursor: default; }
 .card.soon .frame > * { transform: none !important; }
+
+/* Trusted by: one-colour client logos, quiet until hovered */
+.logos .logo-item { display: inline-flex; align-items: center; gap: 10px; opacity: .55; transition: opacity .3s ease; }
+.logos .logo-item:hover { opacity: 1; }
+.logos .logo-item img { display: block; width: auto; }
+.logos .logo-name { font-family: var(--font-tight); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; color: var(--charcoal); }
+@media (max-width: 760px) { .logos { gap: 24px 36px; } .logos .logo-item { zoom: .72; } }
