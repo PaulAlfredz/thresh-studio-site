@@ -30,7 +30,7 @@ export const projects = [
     tags: ['Motion'],
     year: '2026',
     cover: '/media/amidarh/cover.jpg',
-    coverAlt: 'Two hands reaching for each other, from the Creation of Adam, labelled Knowledge and Infrastructure',
+    coverAlt: 'The Amidarh dashboard, Good morning, wisdom, floating over a university campus and its clock tower',
     summary: 'A launch video that shows Amidarh as one calm place to run a whole learning environment.',
     team: 'Thresh Studio',
     blocks: [

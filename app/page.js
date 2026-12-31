@@ -55,16 +55,20 @@ export default function Home() {
       </section>
 
       <section aria-label="What clients say" className="wrap section">
-        <div className="proof reveal">
-          <p className="quote">“{site.quote.text}”</p>
-          <div className="who">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={site.quote.photo} alt="" />
-            <div>
-              <p style={{ margin: 0, fontWeight: 500 }}>{site.quote.name}</p>
-              <p className="muted" style={{ margin: '2px 0 0', fontSize: 14 }}>{site.quote.role}</p>
-            </div>
-          </div>
+        <div className="proofs">
+          {site.quotes.map((q) => (
+            <figure className="proof reveal" key={q.name}>
+              {q.credit ? <p className="quote credit">{q.text}</p> : <blockquote className="quote">“{q.text}”</blockquote>}
+              <figcaption className="who">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={q.photo} alt="" />
+                <div>
+                  <p style={{ margin: 0, fontWeight: 500 }}>{q.name}</p>
+                  <p className="muted" style={{ margin: '2px 0 0', fontSize: 14 }}>{q.role}</p>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
         </div>
         <div className="logos reveal">
           <p className="muted logos-label">Trusted by</p>
