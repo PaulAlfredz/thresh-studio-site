@@ -14,7 +14,7 @@ export default function ClothCard({ ratio, href, label, children }) {
   return (
     <Lift slotClass="cloth" slotStyle={{ aspectRatio: ratio.replace(/\s/g, '') }}>
       {(lifted) => {
-        const cloth = <Cloth style={{ width: '100%', height: '100%' }} {...OPTS}>{children}</Cloth>;
+        const cloth = <Cloth picture style={{ width: '100%', height: '100%' }} {...OPTS}>{children}</Cloth>;
         // Lifted above the tape it sits outside the card's own link, so it gets one of its own.
         return lifted ? <Link href={href} aria-label={label} data-cursor="view" className="cloth-link" tabIndex={-1}>{cloth}</Link> : cloth;
       }}

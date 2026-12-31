@@ -644,9 +644,13 @@ function initializeCloth(
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
   );
-  if (!htmlInCanvas) return null;
+  // Thresh edit, picture mode: when the wrapper has data-cloth-picture, the cloth draws
+  // the <img>/<video> inside it straight into a 2D canvas instead of using HTML-in-canvas.
+  // This works in every browser with WebGL2, not only Chrome 157+.
+  const picture = Boolean(output.parentElement?.closest("[data-cloth-picture]"));
+  if (!htmlInCanvas && !(picture && sourceCtx)) return null;
 
-  prepareHtmlInCanvas(source, content);
+  if (!picture) prepareHtmlInCanvas(source, content);
 
   let wake = () => {};
   let capture = () => {};
@@ -784,10 +788,30 @@ function initializeCloth(
 
   let contentMaxX = 1;
 
+  function drawPicture() {
+    const media = content.querySelector("img, video") as HTMLImageElement | HTMLVideoElement | null;
+    const ctx = sourceCtx!;
+    const W = source.width, H = source.height;
+    if (!media) return;
+    const iw = (media as HTMLImageElement).naturalWidth || (media as HTMLVideoElement).videoWidth;
+    const ih = (media as HTMLImageElement).naturalHeight || (media as HTMLVideoElement).videoHeight;
+    if (!iw || !ih) return;
+    const k = Math.max(W / iw, H / ih);
+    ctx.drawImage(media, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+  }
+  if (picture) {
+    content.querySelectorAll("img").forEach((im) => {
+      im.loading = "eager";
+      im.addEventListener("load", () => capture());
+    });
+    requestAnimationFrame(() => capture());
+  }
+
   capture = () => {
     try {
       sourceCtx!.reset();
-      drawHtmlInCanvas(source, sourceCtx!, content);
+      if (picture) drawPicture();
+      else drawHtmlInCanvas(source, sourceCtx!, content);
       gl!.bindTexture(gl!.TEXTURE_2D, contentTexture);
       gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, source);
       sourceCtx!.reset();
@@ -1726,7 +1750,8 @@ function initializeCloth(
       source.width = sourceWidth;
       source.height = sourceHeight;
     }
-    paintable.requestPaint!();
+    if (picture) capture();
+    else paintable.requestPaint!();
     if (
       Math.abs(wrapper.clientWidth - width) > 1 ||
       Math.abs(wrapper.clientHeight - height) > 1
@@ -2477,52 +2502,56 @@ export interface ClothProps extends ClothOptions {
 
 const emptySubscribe = () => () => {};
 
-export function Cloth({ children, className, style, ...options }: ClothProps) {
+export function Cloth({ children, className, style, picture = false, ...options }: ClothProps & { picture?: boolean }) {
   const sourceRef = useRef<HTMLCanvasElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const outputRef = useRef<HTMLCanvasElement>(null);
   const instanceRef = useRef<ClothInstance | null>(null);
   const [initialOptions] = useState(options);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   const supported = useSyncExternalStore(
     emptySubscribe,
     supportsHtmlInCanvas,
     () => false,
   );
-  const native = supported && !failed;
+  const native = supported && !failed && !picture;
 
   useEffect(() => {
     const source = sourceRef.current;
     const content = contentRef.current;
     const output = outputRef.current;
     if (!source || !content || !output) return;
+    if (!native && !picture) return;
     instanceRef.current = createCloth(
       { source, content, output },
       initialOptions,
     );
     if (native && !instanceRef.current) setFailed(true);
+    setReady(Boolean(instanceRef.current));
     return () => {
       instanceRef.current?.destroy();
       instanceRef.current = null;
     };
-  }, [initialOptions, native]);
+  }, [initialOptions, native, picture]);
 
   useEffect(() => {
     instanceRef.current?.setOptions(options);
   });
 
   return (
-    <div className={className} style={{ position: "relative", ...style }}>
+    <div className={className} style={{ position: "relative", ...style }} {...(picture ? { "data-cloth-picture": "" } : {})}>
       <canvas
         ref={sourceRef}
-        // @ts-expect-error experimental html-in-canvas attribute
-        layoutsubtree="true"
+        {...(picture ? {} : { layoutsubtree: "true" })}
         suppressHydrationWarning
         style={
           native
             ? { position: "absolute", inset: 0, width: "100%", height: "100%" }
-            : { display: "none" }
+            : picture
+              ? { position: "absolute", inset: 0, width: "100%", height: "100%", visibility: "hidden" }
+              : { display: "none" }
         }
       >
         {native ? (
@@ -2547,6 +2576,7 @@ export function Cloth({ children, className, style, ...options }: ClothProps) {
             width: "100%",
             height: "100%",
             overflow: "hidden",
+            opacity: picture && ready ? 0 : 1,
           }}
         >
           {children}
