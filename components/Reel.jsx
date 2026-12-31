@@ -7,6 +7,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 // with speed. Playing, the same mark reads "Pause" with the timecode and fades
 // after 2 seconds of stillness. On touch screens it sits still in the centre.
 
+// The page is scaled up on screens wider than the 1440px design (see layout.js),
+// so screen pixels are divided by that scale before they are used inside the page.
+const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+
 const fmt = (s) => {
   if (!isFinite(s)) return '0:00';
   const m = Math.floor(s / 60);
@@ -70,7 +74,8 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     if (!fine) return;
     const r = box.current.getBoundingClientRect();
     const m = mark.current;
-    target.current = { x: e.clientX - r.left - m.offsetWidth / 2, y: e.clientY - r.top - m.offsetHeight / 2 };
+    const z = pageZoom();
+    target.current = { x: (e.clientX - r.left) / z - m.offsetWidth / 2, y: (e.clientY - r.top) / z - m.offsetHeight / 2 };
     wake();
   };
   const onEnter = () => {
@@ -102,11 +107,12 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     if (!full) {
       // Grow from where the reel sits: pin it at its current box, then open to the full screen.
       const r = box.current.getBoundingClientRect();
-      setSlotH(r.height);
+      const z = pageZoom();
+      setSlotH(r.height / z);
       document.documentElement.classList.add('reel-open');
-      setFrame({ top: r.top, left: r.left, width: r.width, height: r.height });
+      setFrame({ top: r.top / z, left: r.left / z, width: r.width / z, height: r.height / z });
       setFull(true);
-      requestAnimationFrame(() => requestAnimationFrame(() => setFrame({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight })));
+      requestAnimationFrame(() => requestAnimationFrame(() => setFrame({ top: 0, left: 0, width: window.innerWidth / z, height: window.innerHeight / z })));
       v.currentTime = 0;
       v.loop = false;
     }
@@ -127,7 +133,8 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     const v = video.current;
     // Shrink back into the slot, then drop the fixed position.
     const r = slot.current?.getBoundingClientRect();
-    if (r) setFrame({ top: r.top, left: r.left, width: r.width, height: r.height });
+    const z = pageZoom();
+    if (r) setFrame({ top: r.top / z, left: r.left / z, width: r.width / z, height: r.height / z });
     setTimeout(() => {
       setFull(false);
       setFrame(null);
@@ -162,6 +169,7 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     <div ref={slot} style={{ height: slotH ?? undefined }}>
     <div
       ref={box}
+      data-px=""
       style={frame ? { top: frame.top, left: frame.left, width: frame.width, height: frame.height } : undefined}
       className={`reel${tall ? ' tall' : ''}${full ? ' is-full' : ''}`}
       onMouseMove={onMove}

@@ -19,10 +19,10 @@ export async function generateMetadata({ params }) {
   return p ? { title: `${p.client}: ${p.kind}`, description: p.summary, openGraph: p.cover ? { images: [p.cover] } : undefined } : {};
 }
 
-function Block({ b }) {
+function Block({ b, big = false }) {
   switch (b.type) {
     case 'film':
-      return <section className="wrap" style={{ paddingBottom: 56 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
+      return <section className="wrap" style={{ paddingBottom: big ? 130 : 110 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
     case 'text':
       return (
         <div className="block reveal">
@@ -31,7 +31,7 @@ function Block({ b }) {
         </div>
       );
     case 'media':
-      return <section className="wrap" style={{ paddingBottom: 56 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
+      return <section className="wrap" style={{ paddingBottom: big ? 130 : 110 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
     case 'pair':
     case 'trio':
     case 'gallery':
@@ -86,26 +86,18 @@ export default async function Case({ params }) {
   return (
     <>
       <CaseTheme />
-      <section className="wrap" style={{ paddingTop: 64, paddingBottom: 48 }}>
+      <section className="wrap" style={{ paddingTop: 110, paddingBottom: 72 }}>
         <Link href="/work" className="muted" style={{ fontSize: 15 }}>← All work</Link>
-        <div className="case-head">
-          <div>
-            <SplitHeadline text={p.client} className="h1 xl" />
-            <div className="goldline" style={{ marginTop: 28 }} />
-          </div>
-          <p className="lead rise" style={{ animationDelay: '.3s', fontSize: 'clamp(18px, 1.5vw, 22px)' }}>{p.summary}</p>
-        </div>
-      </section>
-
-      {lead && <Block b={lead} />}
-
-      <section className="wrap" style={{ paddingBottom: 110 }}>
-        <div className="meta4" style={{ marginTop: 0 }}>
+        <SplitHeadline text={p.client} className="h1 xl" style={{ marginTop: 36 }} />
+        <p className="lead rise" style={{ animationDelay: '.3s', marginTop: 28, maxWidth: 760, fontSize: 'clamp(20px, 1.7vw, 24px)' }}>{p.summary}</p>
+        <div className="meta4">
           {[['Client', p.client], ['What we made', p.kind], ['Year', p.year], ['Team', p.team]].map(([l, v]) => (
             <div key={l}><p className="l">{l}</p><p>{v}</p></div>
           ))}
         </div>
       </section>
+
+      {lead && <Block b={lead} big />}
 
       {group(rest).map((b, k) =>
         b.type === 'texts' ? (

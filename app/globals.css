@@ -41,7 +41,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); position: relative; }
-.page { position: relative; overflow: hidden; }
+.page { position: relative; overflow: hidden; zoom: var(--z, 1); }
 
 /* type */
 .h1 { margin: 0; font-family: var(--font-tight); font-weight: 500; font-size: clamp(48px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; max-width: 1180px; }
@@ -73,7 +73,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* hero glow */
 .glow { position: absolute; left: 52%; top: 40px; width: 640px; height: 640px; border-radius: 50%; pointer-events: none; z-index: 0;
   background: radial-gradient(circle, rgba(201,185,143,0.20) 0%, rgba(201,185,143,0.07) 40%, rgba(241,240,243,0) 70%);
-  animation: drift 9s ease-in-out infinite alternate; }
+  animation: drift 9s ease-in-out infinite alternate; translate: 0 var(--gy, 0); }
 @keyframes drift { to { transform: translate(120px, 40px); } }
 
 .intro { padding-top: 130px; padding-bottom: 96px; }
@@ -83,7 +83,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* reel + PLAY mark */
 .reel { position: relative; height: clamp(360px, 47vw, 680px); overflow: hidden; background: var(--charcoal); cursor: none; transition: height 0.9s var(--ease-io); }
 .reel.tall { height: clamp(380px, 53vw, 760px); }
-.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.4s, filter 0.4s; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.4s, filter 0.4s; transform: translate3d(0, var(--py, 0), 0) scale(1.12); }
+.reel.is-full video { transform: none; }
 .reel:hover video { filter: brightness(1.08); }
 .reel.is-full { position: fixed; z-index: 60; cursor: none; }
 .reel-open .reel-grow { transform: none !important; will-change: auto; }
@@ -107,8 +108,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .offset { padding-top: 96px; }
 .card { display: block; }
 .card .frame { overflow: hidden; background: var(--mist); }
-.card .frame > * { transition: transform 1.2s var(--ease-out); width: 100%; }
-.card:hover .frame > * { transform: scale(1.03); }
+.card .frame > * { transition: transform 1.2s var(--ease-out); width: 100%; transform: translate3d(0, var(--py, 0), 0) scale(1.1); }
+.card:hover .frame > * { transform: translate3d(0, var(--py, 0), 0) scale(1.14); }
 .cap { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; gap: 16px; }
 .cap p { margin: 0; font-size: 18px; }
 .cap span.k { color: var(--muted); }
@@ -157,6 +158,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .blocks { padding-bottom: 110px; }
 .blocks::after { content: ""; display: block; border-top: 1px solid var(--line); }
 .media { margin: 0; }
+.mframe { overflow: hidden; }
+.mframe > * { transform: translate3d(0, var(--py, 0), 0) scale(1.1); }
 .media figcaption { margin-top: 14px; font-size: 15px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
 .media .fmt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
 .media img, .media video, .media iframe { width: 100%; object-fit: cover; background: var(--mist); border: 0; }
@@ -274,6 +277,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .glow { left: 10%; width: 420px; height: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .card .frame > *, .mframe > *, .reel video { transform: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .reveal-img { clip-path: none; }

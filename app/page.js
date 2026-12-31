@@ -19,13 +19,11 @@ export default function Home() {
   return (
     <>
       <div className="glow" aria-hidden="true" />
-      <section className="wrap hero-home">
-        <div>
-          <SplitHeadline text="We make brands, products, apps and the films that launch them." className="h1" />
-          <div className="goldline" style={{ marginTop: 32 }} />
-        </div>
-        <div className="side">
-          <p className="lead rise" style={{ animationDelay: '.35s' }}>A design and build partner for the whole company, from the first sketch to the launch film. Based in Lagos, working worldwide.</p>
+      <section className="wrap intro home">
+        <SplitHeadline text="We make brands, products, apps and the films that launch them." className="h1" />
+        <div className="goldline" style={{ marginTop: 44 }} />
+        <div className="intro-row" style={{ marginTop: 56 }}>
+          <p className="lead rise" style={{ animationDelay: '.35s', maxWidth: 520 }}>A design and build partner for the whole company, from the first sketch to the launch film. Based in Lagos, working worldwide.</p>
           <a href="#work" className="link rise" style={{ animationDelay: '.5s' }}>See the work ↓</a>
         </div>
       </section>

@@ -39,6 +39,7 @@ export default function Media({ src, alt = '', ratio = '4 / 3', poster, caption,
     // eslint-disable-next-line @next/next/no-img-element
     el = <img src={src} alt={alt} style={style} loading={priority ? 'eager' : 'lazy'} decoding="async" />;
   }
+  el = <div className="mframe" data-px="">{el}</div>;
   if (!caption && !showFormat) return <div className={`media ${className}`} style={wrapStyle}>{el}</div>;
   return (
     <figure className={`media ${className}`} style={wrapStyle}>

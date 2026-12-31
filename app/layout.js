@@ -16,13 +16,17 @@ export const metadata = {
   icons: { icon: '/brand/thresh-studio-logo.svg' },
 };
 
+// The design is drawn at 1440px wide. On wider screens the whole page scales up
+// with the window, so it keeps the board's proportions instead of floating in the middle.
+const ZOOM = `(function(){var d=document.documentElement;d.classList.add('js');function z(){var w=window.innerWidth;d.style.setProperty('--z',w>1440?(w/1440).toFixed(4):'1')}z();window.addEventListener('resize',z)})();`;
+
 export const viewport = { themeColor: '#f1f0f3' };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${tight.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: ZOOM }} />
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>

@@ -21,6 +21,31 @@ export default function Motion() {
     return () => io.disconnect();
   }, [path]);
 
+  // Subtle parallax: pictures drift a little slower than the page inside their frames,
+  // and the hero glow drifts the other way. Set as --py, used in globals.css.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      document.querySelectorAll('[data-px]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const c = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 across the screen
+        el.style.setProperty('--py', `${(c * -6).toFixed(2)}%`);
+      });
+      const g = document.querySelector('.glow');
+      if (g) g.style.setProperty('--gy', `${Math.min(window.scrollY, 1200) * 0.25}px`);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    apply();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    const t = setTimeout(apply, 400);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [path]);
+
   // Cursor
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
