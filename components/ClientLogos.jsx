@@ -4,7 +4,7 @@ import { site } from '../content/site';
 // so every logo reads at about the same weight. `scale` enlarges the whole row (Studio page).
 export default function ClientLogos({ scale = 1 }) {
   return site.clients.map((c) => {
-    const h = c.src ? Math.round(scale * Math.min(44, Math.max(26, 40 * Math.pow(120 / c.w, 0.35)))) : 0;
+    const h = c.src ? Math.round(scale * (c.size || 1) * Math.min(44, Math.max(26, 40 * Math.pow(120 / c.w, 0.35)))) : 0;
     return (
       <span key={c.name} className="logo-item" title={c.name}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
