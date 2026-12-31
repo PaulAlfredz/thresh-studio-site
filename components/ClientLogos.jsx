@@ -8,8 +8,13 @@ export default function ClientLogos({ scale = 1 }) {
     return (
       <span key={c.name} className="logo-item" title={c.name}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {c.src && <img src={c.src} alt={c.mark ? '' : c.name} width={Math.round((c.w * h) / 120)} height={h} loading="lazy" />}
-        {(c.mark || !c.src) && <span className="logo-name" style={scale !== 1 ? { fontSize: 24 * scale } : undefined}>{c.name}</span>}
+        {c.src && (
+          <span className="logo-art">
+            <img src={c.src} alt={c.mark ? '' : c.name} width={Math.round((c.w * h) / 120)} height={h} loading="lazy" />
+            <img className="logo-colour" src={c.src.replace('/logos/', '/logos/colour/')} alt="" aria-hidden="true" width={Math.round((c.w * h) / 120)} height={h} loading="lazy" />
+          </span>
+        )}
+        {(c.mark || !c.src) && <span className="logo-name" style={{ ...(scale !== 1 && { fontSize: 24 * scale }), '--brand': c.color }}>{c.name}</span>}
       </span>
     );
   });
