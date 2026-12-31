@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       <div className="glow" aria-hidden="true" />
-      <section className="wrap intro home">
+      <section className="wrap intro home screen">
         <SplitHeadline text="We make brands, products, apps and the films that launch them." className="h1" />
         <div className="goldline" style={{ marginTop: 44 }} />
         <div className="intro-row" style={{ marginTop: 56 }}>
@@ -28,7 +28,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="Showreel" className="wrap section" style={{ paddingBottom: 140 }}>
+      <section aria-label="Showreel" className="wrap screen reel-screen">
         <ScrollGrow>
           <Reel {...site.showreel} label="showreel" />
         </ScrollGrow>

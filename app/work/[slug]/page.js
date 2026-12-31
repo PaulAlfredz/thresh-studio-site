@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
 function Block({ b, big = false }) {
   switch (b.type) {
     case 'film':
-      return <section className="wrap" style={{ paddingBottom: big ? 130 : 110 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
+      return <section className={`wrap${big ? ' screen reel-screen' : ''}`} style={big ? undefined : { paddingBottom: 110 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
     case 'text':
       return (
         <div className="block reveal">
@@ -31,12 +31,12 @@ function Block({ b, big = false }) {
         </div>
       );
     case 'media':
-      return <section className="wrap" style={{ paddingBottom: big ? 130 : 110 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
+      return <section className="wrap" style={{ paddingBottom: big ? 120 : 96 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
     case 'pair':
     case 'trio':
     case 'gallery':
       return (
-        <section className="wrap gallery" style={{ paddingBottom: 110 }}>
+        <section className="wrap gallery" style={{ paddingBottom: 96 }}>
           {layoutRows(b.items).map((row, r) => (
             <div className={`g-row${row.length === 2 && row.every((m) => m.a < 1) ? ' two-small' : ''}`} key={r}>
               {row.map((m, i) => (
@@ -48,7 +48,7 @@ function Block({ b, big = false }) {
       );
     case 'stats':
       return (
-        <section className="wrap" style={{ paddingBottom: 130 }}>
+        <section className="wrap" style={{ paddingBottom: 120 }}>
           <div className="stats">
             {b.items.map((s, i) => (
               <div className="stat reveal" key={i}><p className="v">{s.value}</p><p className="l">{s.label}</p></div>
@@ -86,7 +86,7 @@ export default async function Case({ params }) {
   return (
     <>
       <CaseTheme />
-      <section className="wrap" style={{ paddingTop: 110, paddingBottom: 72 }}>
+      <section className="wrap" style={{ paddingTop: 96, paddingBottom: 72 }}>
         <Link href="/work" className="muted" style={{ fontSize: 15 }}>← All work</Link>
         <SplitHeadline text={p.client} className="h1 xl" style={{ marginTop: 36 }} />
         <p className="lead rise" style={{ animationDelay: '.3s', marginTop: 28, maxWidth: 760, fontSize: 'clamp(20px, 1.7vw, 24px)' }}>{p.summary}</p>

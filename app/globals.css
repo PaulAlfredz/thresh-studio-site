@@ -312,3 +312,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .case-head { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; margin-top: 28px; }
 .case-head .lead { padding-bottom: 14px; }
 @media (max-width: 760px) { .case-head { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Screen-fitted sections (board, 31 Dec): full screens only where the content earns it
+   (home hero, reel, case film, big footer). Short sections size to their content. */
+:root { --hh: 108px; --scr: calc(100svh / var(--z, 1)); }
+.screen { min-height: var(--scr); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.intro.home.screen { min-height: calc(var(--scr) - var(--hh)); padding-top: 40px; padding-bottom: 72px; }
+.reel-screen { padding-top: 48px; padding-bottom: 48px; }
+.reel-screen .reel { height: clamp(360px, calc(var(--scr) - 96px), 820px); }
+.intro { padding-top: 120px; padding-bottom: 72px; }
+.section { padding-bottom: 120px; }
+.footer:not(.small) { min-height: var(--scr); display: flex; }
+.footer:not(.small) .wrap { flex: 1; justify-content: space-between; padding-top: 120px; }
+@media (max-width: 760px) {
+  :root { --hh: 84px; }
+  .intro { padding-top: 64px; padding-bottom: 40px; }
+  .intro.home.screen { padding-top: 24px; padding-bottom: 40px; }
+  .section { padding-bottom: 72px; }
+  .reel-screen { min-height: 0; padding-top: 0; padding-bottom: 72px; }
+  .reel-screen .reel { height: clamp(360px, 110vw, 520px); }
+  .footer:not(.small) .wrap { padding-top: 72px; }
+}
