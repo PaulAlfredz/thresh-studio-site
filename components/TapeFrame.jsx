@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { VHS } from './canvasui/VHS';
+import SmoothScroll from './SmoothScroll';
 import { scroller } from '../lib/scroll';
 
 // VHS version: the whole page plays back like a worn tape. The page scrolls inside
@@ -21,6 +22,8 @@ export default function TapeFrame({ children }) {
     return () => mo.disconnect();
   }, []);
   return (
+    <>
+    <SmoothScroll />
     <VHS
       className="tape"
       wave={1} jitter={0.25} crease={0.1} switching={0.05} speed={0.5}
@@ -29,5 +32,6 @@ export default function TapeFrame({ children }) {
     >
       {children}
     </VHS>
+    </>
   );
 }

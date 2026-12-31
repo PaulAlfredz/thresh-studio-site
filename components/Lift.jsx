@@ -23,8 +23,7 @@ export default function Lift({ slotClass = '', slotStyle, z = 3, bare = false, c
   useEffect(() => {
     if (!lift) return;
     let raf = 0;
-    const place = () => {
-      raf = requestAnimationFrame(place);
+    const put = () => {
       const s = slot.current, b = box.current;
       if (!s || !b) return;
       const r = s.getBoundingClientRect();
@@ -36,9 +35,12 @@ export default function Lift({ slotClass = '', slotStyle, z = 3, bare = false, c
       b.style.width = `${r.width / k}px`;
       b.style.height = `${r.height / k}px`;
     };
+    const place = () => { raf = requestAnimationFrame(place); put(); };
+    window.addEventListener('tape:scrolled', put);
+    document.addEventListener('scroll', put, { capture: true, passive: true });
     place();
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('tape:scrolled', put); document.removeEventListener('scroll', put, { capture: true }); };
   }, [lift]);
 
   const kids = typeof children === 'function' ? children(lift) : children;
