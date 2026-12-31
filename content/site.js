@@ -10,12 +10,23 @@ export const site = {
     ['Behance', 'https://behance.net/'],
   ],
   showreel: { src: '/media/reel.mp4', poster: '/media/reel.jpg', duration: '1:20' },
-  quote: {
-    text: 'Thank you for your partnership this year. We truly enjoyed working with you on the launch videos.',
-    name: 'Oyinloluwa',
-    role: 'Tala Labs',
-    photo: '/media/quote-oyinloluwa.jpg',
-  },
+  // Client words on Home. Tala's quote is from an email (26 Dec 2026). StudyRadar has no written
+  // quote yet, so it shows as a plain credit (credit: true, no quote marks) until Mr Ola approves one.
+  quotes: [
+    {
+      text: 'Thank you for your partnership this year. We truly enjoyed working with you on the launch videos.',
+      name: 'Oyinloluwa',
+      role: 'Tala Labs',
+      photo: '/media/quote-oyinloluwa.jpg',
+    },
+    {
+      credit: true,
+      text: 'For StudyRadar we made the brand, the launch videos and the promotional videos.',
+      name: 'Ola Omolasoye',
+      role: 'StudyRadar',
+      photo: '/media/quote-ola.jpg',
+    },
+  ],
   // Logos are one-colour PNGs (charcoal on transparent), 120px tall. w = width at that height.
   // Each logo also has a full-colour copy in /logos/colour/ that fades in on hover. color = the name's hover colour.
   // mark: true means the file is a symbol only, so the name is set beside it. No src = name only.
