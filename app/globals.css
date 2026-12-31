@@ -126,7 +126,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .quote { margin: 0; font-family: var(--font-tight); font-weight: 500; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
 .who { display: flex; gap: 16px; align-items: center; }
 .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 44px; margin-top: 72px; }
+.logos { margin-top: 72px; }
+.logos-label { font-size: 15px; margin: 0 0 24px; }
 
 /* footer */
 .footer { background: var(--paper-2); border-top: 1px solid var(--line); position: relative; }
@@ -399,8 +400,18 @@ input[type=text], input[type=email], input:not([type]), textarea { cursor: text 
 .logos .logo-name { transition: color .3s ease; }
 .logos .logo-item:hover .logo-name { color: var(--brand, var(--charcoal)); }
 .logos .logo-name { font-family: var(--font-tight); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; color: var(--charcoal); }
-@media (max-width: 760px) { .logos { gap: 24px 36px; } .logos .logo-item { zoom: .72; } }
+@media (max-width: 760px) { .logos .logo-item { zoom: .72; } }
 .soontile.has-cover { position: relative; padding: 0; overflow: hidden; }
 .soontile.has-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .soontile.has-cover .tag { position: absolute; left: 16px; bottom: 16px; background: rgba(24,23,28,.82); color: var(--gold); padding: 7px 11px; border-radius: 999px; backdrop-filter: blur(6px); }
 .soontile.has-cover.small .tag { left: 8px; bottom: 8px; padding: 4px 7px; }
+
+/* Trusted by marquee */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-set { display: flex; align-items: center; gap: 64px; padding-right: 64px; }
+.marquee .logo-item { flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .marquee { overflow-x: auto; } }
+@media (max-width: 760px) { .marquee-set { gap: 40px; padding-right: 40px; } .marquee-track { animation-duration: 28s; } }
