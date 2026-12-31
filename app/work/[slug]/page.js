@@ -4,6 +4,7 @@ import Reel from '../../../components/Reel';
 import Media from '../../../components/Media';
 import BrandTile from '../../../components/BrandTile';
 import Footer from '../../../components/Footer';
+import SplitHeadline from '../../../components/SplitHeadline';
 import CaseTheme from '../../../components/CaseTheme';
 import { projects, getProject } from '../../../content/projects';
 import { layoutRows } from '../../../lib/gallery';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
 function Block({ b }) {
   switch (b.type) {
     case 'film':
-      return <section className="wrap" style={{ paddingBottom: 130 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
+      return <section className="wrap" style={{ paddingBottom: 56 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
     case 'text':
       return (
         <div className="block reveal">
@@ -30,7 +31,7 @@ function Block({ b }) {
         </div>
       );
     case 'media':
-      return <section className="wrap" style={{ paddingBottom: 110 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
+      return <section className="wrap" style={{ paddingBottom: 56 }}><Media {...b} ratio={b.ratio || '21 / 9'} showFormat className="reveal-img" /></section>;
     case 'pair':
     case 'trio':
     case 'gallery':
@@ -78,21 +79,35 @@ export default async function Case({ params }) {
   if (!p) notFound();
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
+  // The first film or picture goes straight under the title, so it shows in the first screen.
+  const li = p.blocks.findIndex((b) => b.type === 'film' || b.type === 'media');
+  const lead = li === -1 ? null : p.blocks[li];
+  const rest = li === -1 ? p.blocks : p.blocks.filter((_, k) => k !== li);
   return (
     <>
       <CaseTheme />
-      <section className="wrap" style={{ paddingTop: 110, paddingBottom: 72 }}>
+      <section className="wrap" style={{ paddingTop: 64, paddingBottom: 48 }}>
         <Link href="/work" className="muted" style={{ fontSize: 15 }}>← All work</Link>
-        <h1 className="h1 xl rise" style={{ marginTop: 36 }}>{p.client}</h1>
-        <p className="lead" style={{ marginTop: 28, maxWidth: 760, fontSize: 'clamp(20px, 1.7vw, 24px)' }}>{p.summary}</p>
-        <div className="meta4">
+        <div className="case-head">
+          <div>
+            <SplitHeadline text={p.client} className="h1 xl" />
+            <div className="goldline" style={{ marginTop: 28 }} />
+          </div>
+          <p className="lead rise" style={{ animationDelay: '.3s', fontSize: 'clamp(18px, 1.5vw, 22px)' }}>{p.summary}</p>
+        </div>
+      </section>
+
+      {lead && <Block b={lead} />}
+
+      <section className="wrap" style={{ paddingBottom: 110 }}>
+        <div className="meta4" style={{ marginTop: 0 }}>
           {[['Client', p.client], ['What we made', p.kind], ['Year', p.year], ['Team', p.team]].map(([l, v]) => (
             <div key={l}><p className="l">{l}</p><p>{v}</p></div>
           ))}
         </div>
       </section>
 
-      {group(p.blocks).map((b, k) =>
+      {group(rest).map((b, k) =>
         b.type === 'texts' ? (
           <section className="wrap blocks" key={k}>{b.items.map((t, j) => <Block b={t} key={j} />)}</section>
         ) : (

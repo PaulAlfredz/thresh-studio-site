@@ -20,7 +20,10 @@ export const viewport = { themeColor: '#f1f0f3' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${tight.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${tight.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <div className="page">

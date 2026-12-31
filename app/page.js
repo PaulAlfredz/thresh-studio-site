@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Reel from '../components/Reel';
-import Intro from '../components/Intro';
+import SplitHeadline from '../components/SplitHeadline';
+import ScrollGrow from '../components/ScrollGrow';
 import ProjectCard from '../components/ProjectCard';
 import Footer from '../components/Footer';
 import { projects } from '../content/projects';
@@ -18,15 +19,21 @@ export default function Home() {
   return (
     <>
       <div className="glow" aria-hidden="true" />
-      <Intro
-        home
-        title="We make brands, products, apps and the films that launch them."
-        lead="A design and build partner for the whole company, from the first sketch to the launch film. Based in Lagos, working worldwide."
-        extra={<a href="#work" className="link">See the work ↓</a>}
-      />
+      <section className="wrap hero-home">
+        <div>
+          <SplitHeadline text="We make brands, products, apps and the films that launch them." className="h1" />
+          <div className="goldline" style={{ marginTop: 32 }} />
+        </div>
+        <div className="side">
+          <p className="lead rise" style={{ animationDelay: '.35s' }}>A design and build partner for the whole company, from the first sketch to the launch film. Based in Lagos, working worldwide.</p>
+          <a href="#work" className="link rise" style={{ animationDelay: '.5s' }}>See the work ↓</a>
+        </div>
+      </section>
 
       <section aria-label="Showreel" className="wrap section" style={{ paddingBottom: 140 }}>
-        <Reel {...site.showreel} label="showreel" />
+        <ScrollGrow>
+          <Reel {...site.showreel} label="showreel" />
+        </ScrollGrow>
       </section>
 
       <section id="work" className="wrap section">

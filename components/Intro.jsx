@@ -1,7 +1,8 @@
+import SplitHeadline from './SplitHeadline';
 export default function Intro({ title, lead, extra, home = false }) {
   return (
     <section className={`wrap intro${home ? ' home' : ''}`}>
-      <h1 className="h1 rise">{title}</h1>
+      <SplitHeadline text={title} className="h1" />
       <div className="goldline" />
       {(lead || extra) && (
         <div className="intro-row">

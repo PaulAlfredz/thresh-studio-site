@@ -22,6 +22,9 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
   const hovering = useRef(false);
   const idle = useRef(null);
   const [full, setFull] = useState(false);
+  const [frame, setFrame] = useState(null); // inline position while growing or shrinking
+  const [slotH, setSlotH] = useState(null);
+  const slot = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [time, setTime] = useState('0:00');
@@ -87,7 +90,7 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     const from = v.volume, start = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - start) / ms);
-      v.volume = from + (to - from) * k;
+      v.volume = Math.min(1, Math.max(0, from + (to - from) * k));
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -97,7 +100,13 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
     const v = video.current;
     if (!v) return;
     if (!full) {
+      // Grow from where the reel sits: pin it at its current box, then open to the full screen.
+      const r = box.current.getBoundingClientRect();
+      setSlotH(r.height);
+      document.documentElement.classList.add('reel-open');
+      setFrame({ top: r.top, left: r.left, width: r.width, height: r.height });
       setFull(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => setFrame({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight })));
       v.currentTime = 0;
       v.loop = false;
     }
@@ -116,12 +125,20 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
   };
   const close = useCallback(() => {
     const v = video.current;
-    setFull(false);
+    // Shrink back into the slot, then drop the fixed position.
+    const r = slot.current?.getBoundingClientRect();
+    if (r) setFrame({ top: r.top, left: r.left, width: r.width, height: r.height });
+    setTimeout(() => {
+      setFull(false);
+      setFrame(null);
+      setSlotH(null);
+      document.documentElement.classList.remove('reel-open');
+      requestAnimationFrame(centre);
+    }, 900);
     setPlaying(false);
     setHidden(false);
     clearTimeout(idle.current);
     if (v) { v.muted = true; v.loop = true; v.play().catch(() => {}); }
-    requestAnimationFrame(centre);
   }, [centre]);
 
   useEffect(() => {
@@ -142,8 +159,10 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
   const toggle = () => (playing ? pause() : play());
 
   return (
+    <div ref={slot} style={{ height: slotH ?? undefined }}>
     <div
       ref={box}
+      style={frame ? { top: frame.top, left: frame.left, width: frame.width, height: frame.height } : undefined}
       className={`reel${tall ? ' tall' : ''}${full ? ' is-full' : ''}`}
       onMouseMove={onMove}
       onMouseEnter={onEnter}
@@ -161,7 +180,7 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
         preload="metadata"
         aria-label={`${label} preview`}
         onTimeUpdate={onTime}
-        onEnded={close}
+        onEnded={() => full && close()}
       />
       <button
         ref={mark}
@@ -185,6 +204,7 @@ export default function Reel({ src, poster, duration = '1:20', label = 'showreel
         </button>
       )}
       {note && !full && <p className="note">{note}</p>}
+    </div>
     </div>
   );
 }
