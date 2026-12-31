@@ -67,7 +67,7 @@ export default function Home() {
           </div>
         </div>
         <div className="logos reveal">
-          <span className="muted" style={{ fontSize: 15, marginRight: 8 }}>Trusted by</span>
+          <p className="muted logos-label">Trusted by</p>
           <ClientLogos />
         </div>
       </section>
