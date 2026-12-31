@@ -41,7 +41,15 @@ export default function Motion() {
         const r = el.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) return;
         const c = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 across the screen
-        el.style.setProperty('--py', `${(c * -6).toFixed(2)}%`);
+        el.style.setProperty('--py', `${(c * -9).toFixed(2)}%`);
+      });
+      // Whole elements that move at their own speed: data-speed="0.2" drifts down
+      // as the page scrolls up, a negative value drifts up.
+      document.querySelectorAll('[data-speed]').forEach((el) => {
+        const box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > vh + 200) return;
+        const d = box.top + box.height / 2 - vh / 2;
+        el.style.setProperty('--sy', `${(d * parseFloat(el.dataset.speed || 0)).toFixed(1)}px`);
       });
       const g = document.querySelector('.glow');
       if (g) g.style.setProperty('--gy', `${Math.min(scrollTop(), 1200) * 0.25}px`);

@@ -7,6 +7,8 @@ import ProjectCard from '../components/ProjectCard';
 import ClientLogos from '../components/ClientLogos';
 import Footer from '../components/Footer';
 import WhatWeDo from '../components/WhatWeDo';
+import Testimonials from '../components/Testimonials';
+import ReadText from '../components/ReadText';
 import { projects } from '../content/projects';
 import { site } from '../content/site';
 
@@ -39,7 +41,7 @@ export default function Home() {
 
       <section id="work" className="wrap section">
         <div className="sec-head">
-          <h2 className="h2">Selected work</h2>
+          <ReadText text="Selected work" className="h2" />
           <Link href="/work" className="link">All work</Link>
         </div>
         <div className="grid2">
@@ -51,26 +53,12 @@ export default function Home() {
       </section>
 
       <section className="wrap section rows">
-        <h2 className="h2">What we do</h2>
+        <ReadText text="What we do" className="h2" />
         <WhatWeDo rows={what} projects={projects} />
       </section>
 
       <section aria-label="What clients say" className="wrap section">
-        <div className="proofs">
-          {site.quotes.map((q) => (
-            <figure className="proof reveal" key={q.name}>
-              {q.credit ? <p className="quote credit">{q.text}</p> : <blockquote className="quote">“{q.text}”</blockquote>}
-              <figcaption className="who">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={q.photo} alt="" />
-                <div>
-                  <p style={{ margin: 0, fontWeight: 500 }}>{q.name}</p>
-                  <p className="muted" style={{ margin: '2px 0 0', fontSize: 14 }}>{q.role}</p>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Testimonials quotes={site.quotes} image="/media/review/cover.jpg" imageAlt="A glowing timer reading 80,000 mins, from the ReView film" />
         <div className="logos reveal">
           <p className="muted logos-label">Trusted by</p>
           <ClientLogos />
