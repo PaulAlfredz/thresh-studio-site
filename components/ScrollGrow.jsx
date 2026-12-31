@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { onScroll } from '../lib/scroll';
 
 // Starts slightly inset and opens to full width as it scrolls up the screen.
 export default function ScrollGrow({ children, from = 0.92 }) {
@@ -18,9 +19,9 @@ export default function ScrollGrow({ children, from = 0.92 }) {
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
     apply();
-    window.addEventListener('scroll', on, { passive: true });
+    const off = onScroll(on);
     window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    return () => { off(); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
   }, [from]);
   return <div ref={ref} className="reel-grow">{children}</div>;
 }

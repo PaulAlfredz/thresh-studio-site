@@ -333,3 +333,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .reel-screen .reel { height: clamp(360px, 110vw, 520px); }
   .footer:not(.small) .wrap { padding-top: 72px; }
 }
+
+/* VHS version: the page scrolls inside the tape frame */
+html, body { height: 100%; overflow: hidden; }
+.tape { position: fixed; inset: 0; height: 100svh; }
+.tape [data-scroller] { overscroll-behavior: contain; }
+.cloth { width: 100%; }
+.cloth .frame { height: 100%; }
+/* layer above the tape for videos and cloth cards (see components/Lift.jsx) */
+.lifted { position: fixed; left: 0; top: 0; zoom: var(--z, 1); }
+.lifted > div, .lifted .reel { height: 100%; }
+.cloth-link { display: block; width: 100%; height: 100%; }
+.lift-reel { background: var(--charcoal); }

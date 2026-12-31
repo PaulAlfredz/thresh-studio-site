@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Reel from '../../../components/Reel';
+import Lift from '../../../components/Lift';
 import Media from '../../../components/Media';
 import BrandTile from '../../../components/BrandTile';
 import Footer from '../../../components/Footer';
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
 function Block({ b, big = false }) {
   switch (b.type) {
     case 'film':
-      return <section className={`wrap${big ? ' screen reel-screen' : ''}`} style={big ? undefined : { paddingBottom: 110 }}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></section>;
+      return <section className={`wrap${big ? ' screen reel-screen' : ''}`} style={big ? undefined : { paddingBottom: 110 }}><Lift bare slotClass="reel tall lift-reel" z={5}><Reel src={b.src} poster={b.poster} duration={b.duration} label="film" tall /></Lift></section>;
     case 'text':
       return (
         <div className="block reveal">

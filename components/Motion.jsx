@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { scrollTop, onScroll } from '../lib/scroll';
 import { usePathname } from 'next/navigation';
 
 // Site-wide motion: the custom cursor (dot + ring) on mouse devices,
@@ -8,6 +9,13 @@ export default function Motion() {
   const dot = useRef(null);
   const ring = useRef(null);
   const path = usePathname();
+  // bumps when the page moves into the VHS canvas, so reveals and parallax re-attach
+  const [mount, setMount] = useState(0);
+  useEffect(() => {
+    const f = () => setMount((n) => n + 1);
+    window.addEventListener('tape:mount', f);
+    return () => window.removeEventListener('tape:mount', f);
+  }, []);
 
   // Scroll reveals, re-run on every page change
   useEffect(() => {
@@ -19,7 +27,7 @@ export default function Motion() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, [path]);
+  }, [path, mount]);
 
   // Subtle parallax: pictures drift a little slower than the page inside their frames,
   // and the hero glow drifts the other way. Set as --py, used in globals.css.
@@ -36,15 +44,15 @@ export default function Motion() {
         el.style.setProperty('--py', `${(c * -6).toFixed(2)}%`);
       });
       const g = document.querySelector('.glow');
-      if (g) g.style.setProperty('--gy', `${Math.min(window.scrollY, 1200) * 0.25}px`);
+      if (g) g.style.setProperty('--gy', `${Math.min(scrollTop(), 1200) * 0.25}px`);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
     apply();
-    window.addEventListener('scroll', on, { passive: true });
+    const off = onScroll(on);
     window.addEventListener('resize', on);
     const t = setTimeout(apply, 400);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); clearTimeout(t); };
-  }, [path]);
+    return () => { off(); window.removeEventListener('resize', on); cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [path, mount]);
 
   // Cursor
   useEffect(() => {

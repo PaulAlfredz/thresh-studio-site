@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Reel from '../components/Reel';
+import Lift from '../components/Lift';
 import SplitHeadline from '../components/SplitHeadline';
 import ScrollGrow from '../components/ScrollGrow';
 import ProjectCard from '../components/ProjectCard';
@@ -30,7 +31,7 @@ export default function Home() {
 
       <section aria-label="Showreel" className="wrap screen reel-screen">
         <ScrollGrow>
-          <Reel {...site.showreel} label="showreel" />
+          <Lift bare slotClass="reel lift-reel" z={5}><Reel {...site.showreel} label="showreel" /></Lift>
         </ScrollGrow>
       </section>
 

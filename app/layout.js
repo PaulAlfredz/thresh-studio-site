@@ -1,6 +1,7 @@
 import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import Header from '../components/Header';
 import Motion from '../components/Motion';
+import TapeFrame from '../components/TapeFrame';
 import { site } from '../content/site';
 import './globals.css';
 
@@ -30,10 +31,12 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
-        <div className="page">
-          <Header />
-          <main id="main">{children}</main>
-        </div>
+        <TapeFrame>
+          <div className="page">
+            <Header />
+            <main id="main">{children}</main>
+          </div>
+        </TapeFrame>
         <Motion />
       </body>
     </html>

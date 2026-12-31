@@ -1,3 +1,5 @@
+import Lift from './Lift';
+
 // One media item: picks image, looping video or embed from the file extension.
 // Handles GIF, WebP, AVIF, PNG, JPG, SVG, MP4, WebM, MOV, Vimeo and YouTube.
 const IMG = /\.(jpe?g|png|webp|avif|gif|svg)(\?.*)?$/i;
@@ -30,7 +32,9 @@ export default function Media({ src, alt = '', ratio = '4 / 3', poster, caption,
   let el;
   if (kind === 'video') {
     el = (
-      <video src={src} poster={poster} autoPlay muted loop playsInline preload={priority ? 'auto' : 'metadata'} aria-label={alt} style={style} />
+      <Lift slotStyle={style}>
+        <video src={src} poster={poster} autoPlay muted loop playsInline preload={priority ? 'auto' : 'metadata'} aria-label={alt} style={{ ...style, width: '100%', height: '100%' }} />
+      </Lift>
     );
   } else if (kind === 'embed') {
     el = <iframe src={embedUrl(src)} title={alt || 'Video'} style={style} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />;

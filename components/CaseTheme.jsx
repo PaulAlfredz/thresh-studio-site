@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { scrollTop, onScroll as listen } from '../lib/scroll';
 
 // Case study pages open in the light theme and fade to the dark theme as you
 // scroll past the opening screen. Colours are blended on every scroll frame.
@@ -20,7 +21,7 @@ export default function CaseTheme() {
       raf = 0;
       const vh = window.innerHeight;
       // starts after the opening screen, fully dark one screen later
-      const t = Math.min(1, Math.max(0, (window.scrollY - vh * 0.6) / (vh * 1.1)));
+      const t = Math.min(1, Math.max(0, (scrollTop() - vh * 0.6) / (vh * 1.1)));
       const e = t * t * (3 - 2 * t); // smooth start and end
       if (Math.abs(e - last) < 0.002) return;
       last = e;
@@ -29,10 +30,10 @@ export default function CaseTheme() {
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
     apply();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const off = listen(onScroll);
     window.addEventListener('resize', onScroll);
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      off();
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf);
       for (const k in LIGHT) root.style.removeProperty(`--${k}`);
