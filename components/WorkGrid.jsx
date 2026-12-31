@@ -1,9 +1,14 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ProjectCard from './ProjectCard';
 
 export default function WorkGrid({ projects, filters }) {
   const [f, setF] = useState('All');
+  // /work?filter=Motion opens with that filter on (links from the home page rows)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('filter');
+    if (q && filters.includes(q)) setF(q);
+  }, [filters]);
   const list = f === 'All' ? projects : projects.filter((p) => p.tags.includes(f));
   return (
     <>

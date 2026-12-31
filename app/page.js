@@ -4,6 +4,7 @@ import SplitHeadline from '../components/SplitHeadline';
 import ScrollGrow from '../components/ScrollGrow';
 import ProjectCard from '../components/ProjectCard';
 import Footer from '../components/Footer';
+import WhatWeDo from '../components/WhatWeDo';
 import { projects } from '../content/projects';
 import { site } from '../content/site';
 
@@ -49,14 +50,7 @@ export default function Home() {
 
       <section className="wrap section rows">
         <h2 className="h2">What we do</h2>
-        <div>
-          {what.map(([t, dsc]) => (
-            <div className="row reveal" key={t}>
-              <p className="t">{t}</p>
-              <p className="d">{dsc}</p>
-            </div>
-          ))}
-        </div>
+        <WhatWeDo rows={what} projects={projects} />
       </section>
 
       <section aria-label="What clients say" className="wrap section">
